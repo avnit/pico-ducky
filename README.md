@@ -278,4 +278,41 @@ You can find the tool [here](https://github.com/ryo-yamada/PicoDuckyBuilder)
 
 ## Related Projects
 
-[Defcon31-ducky](https://github.com/iot-pwn/defcon31-ducky)  
+[Defcon31-ducky](https://github.com/iot-pwn/defcon31-ducky)
+
+<!-- ARCH-DIAGRAM:START -->
+
+## Architecture
+
+> Auto-generated architecture diagram. See [`docs/context-map.md`](docs/context-map.md) for the full context map (core application, containers/cloud, and database connections).
+
+```mermaid
+flowchart TD
+  User([User / Client])
+  UI["Frontend:80/443/3000<br/>Next.js"]
+  App["pico-ducky<br/><small>index.js</small><br/>FastAPI + Uvicorn / Express / Node"]
+  AI["Vertex AI / Gemini<br/>(LLM / Agent Engine)"]
+  DB0[("PostgreSQL / AlloyDB")]
+  DB1[("MySQL / MariaDB")]
+  DB2[("MongoDB")]
+  DB3[("Redis")]
+  SVC0["AWS"]
+  SVC1["Azure"]
+  Img["Container image<br/>(Docker)"]
+  TF["Terraform<br/>(infra)"]
+  Deploy["GKE / Kubernetes"]
+  User --> UI
+  UI --> App
+  App --> AI
+  App --> DB0
+  App --> DB1
+  App --> DB2
+  App --> DB3
+  App --> SVC0
+  App --> SVC1
+  App -.deploy.-> Img
+  Img -.deploy.-> TF
+  TF -.deploy.-> Deploy
+```
+
+<!-- ARCH-DIAGRAM:END -->
