@@ -134,6 +134,19 @@ API endpoints
 /api/run/<filenumber>
 ```
 
+## Advanced Features
+- `$_EXFIL_MODE_ENABLED`: enable exfiltration mode in scripts.
+- `$_EXFIL_LEDS_ENABLED`: enable LED signaling during exfiltration.
+- `loot.bin`: the file used to collect captured output when exfil mode is active.
+- `flash_nuke.uf2`: this is factory reset firmware for the Pico. Flashing it will wipe all storage on the device and should only be used when you want to erase the board completely.
+
+### Supported advanced DuckyScript commands
+- `HOLD`: press and hold a key until a future `RELEASE` command.
+- `RELEASE`: release a previously held key.
+- `WAIT_FOR_SCROLL_CHANGE`: pause until the host scroll lock state changes.
+- `SAVE_HOST_KEYBOARD_LOCK_STATE`: save the current host keyboard lock state.
+- `RESTORE_HOST_KEYBOARD_LOCK_STATE`: restore the saved host keyboard lock state.
+
 ## Setup mode
 
 To edit the payload, enter setup mode by connecting the pin 1 (`GP0`) to pin 3 (`GND`), this will stop the pico-ducky from injecting the payload in your own machine.
@@ -265,4 +278,41 @@ You can find the tool [here](https://github.com/ryo-yamada/PicoDuckyBuilder)
 
 ## Related Projects
 
-[Defcon31-ducky](https://github.com/iot-pwn/defcon31-ducky)  
+[Defcon31-ducky](https://github.com/iot-pwn/defcon31-ducky)
+
+<!-- ARCH-DIAGRAM:START -->
+
+## Architecture
+
+> Auto-generated architecture diagram. See [`docs/context-map.md`](docs/context-map.md) for the full context map (core application, containers/cloud, and database connections).
+
+```mermaid
+flowchart TD
+  User([User / Client])
+  UI["Frontend:80/443/3000<br/>Next.js"]
+  App["pico-ducky<br/><small>index.js</small><br/>FastAPI + Uvicorn / Express / Node"]
+  AI["Vertex AI / Gemini<br/>(LLM / Agent Engine)"]
+  DB0[("PostgreSQL / AlloyDB")]
+  DB1[("MySQL / MariaDB")]
+  DB2[("MongoDB")]
+  DB3[("Redis")]
+  SVC0["AWS"]
+  SVC1["Azure"]
+  Img["Container image<br/>(Docker)"]
+  TF["Terraform<br/>(infra)"]
+  Deploy["GKE / Kubernetes"]
+  User --> UI
+  UI --> App
+  App --> AI
+  App --> DB0
+  App --> DB1
+  App --> DB2
+  App --> DB3
+  App --> SVC0
+  App --> SVC1
+  App -.deploy.-> Img
+  Img -.deploy.-> TF
+  TF -.deploy.-> Deploy
+```
+
+<!-- ARCH-DIAGRAM:END -->
